@@ -9,19 +9,21 @@ link do número; uma cópia aqui só ficaria desatualizada.
 
 ## Rodar
 
-Pelo Painel do SysmoDev, bloco **Desenvolvimento**, projeto **Tarefas**. Ou à mão:
+Pelo Painel do SysmoDev, bloco **Desenvolvimento**, projeto **Tarefas**. O Painel roda o
+jar, com o site dentro: API e site em `http://localhost:5003`. Mudou o código, botão
+**Build** do projeto no Painel (ou `build.cmd` à mão). Hot reload só à mão, fora do Painel:
 
 ```
 cd backend  && mvnw.cmd quarkus:dev     API  em 127.0.0.1:5003
 cd frontend && npm run dev              site em localhost:8003
 ```
 
-Mesmas exigências do [Controle de Horas](../controlehoras/README.md#rodar): **JDK 17** no
-`JAVA_HOME` (o Painel resolve com `{jdk17}`) e `npm install` feito **no Windows**.
+Mesmas exigências e o porquê do jar no [Controle de Horas](../controlehoras/README.md#rodar):
+**JDK 17** no `JAVA_HOME` (o Painel resolve com `{jdk17}`) e `npm install` feito **no Windows**.
 
 O depurador do `quarkus:dev` escuta na **5103**, fixada no `pom.xml` (`<debug>`). O padrão
-do Quarkus é 5005 para qualquer projeto, e o Painel sobe este e o Controle de Horas juntos: o
-segundo a subir morria com `bind failed: Address already in use` antes de abrir a API.
+do Quarkus é 5005 para qualquer projeto: dois em dev mode juntos, o segundo morria com
+`bind failed: Address already in use` antes de abrir a API.
 
 ## Base
 
